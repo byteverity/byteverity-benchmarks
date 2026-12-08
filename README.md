@@ -19,6 +19,8 @@ For **Tracks 1 & 2 (`ByteVerity MDM v6.0` — ClickBench, TPC-H Derived `SF100`,
 
 ## Verification & Licensing
 
-- Canonical Ed25519 public key: `BYTEVERITY_RELEASE_PUBKEY.pem` (`SHA-256: c274ef1051cdc5d064141672b4ef4426682c85453bf68e7ee55aa07c210237a5`).
-- Benchmark harnesses and adapters in this repository are **MIT-licensed** (`LICENSE-MIT`).
-- Compiled binaries on GitHub Releases are provided strictly as black-box stripped executables under the **Evaluation & Benchmark Binary License** (`EVALUATION_LICENSE.txt`).
+- **Canonical Ed25519 Public Key:** `BYTEVERITY_RELEASE_PUBKEY.pem` (`SHA-256: c274ef1051cdc5d064141672b4ef4426682c85453bf68e7ee55aa07c210237a5`).
+- **Proprietary Evaluation Binaries (`EVALUATION_LICENSE.txt`):** Governed by the **ByteVerity Software & Evaluation Licence v1.0** ([online](https://byteverity.github.io/byteverity-benchmarks/license.html)). Free self-service for **Personal Non-Commercial Use** (Schedule A, renewable 90-day periods) and **Public Benchmarking & Non-Production Evaluation** (Schedule C, up to 90 days; 100% local execution, zero telemetry, zero vendor training; Customer retains full ownership of data & Outputs).
+- **Commercial, Enterprise, OEM / Hosted Service, Academic & DF-SKM NDA Access:** Requires a separate ByteVerity-approved signed Order or NDA — contact **`mohit@byteverity.com`**.
+- **Open-Source Harnesses, Public C Headers & Read-Only Verifier (`LICENSE-MIT`):** Benchmark scripts, adapters, `bv_vectordb.h`, `fp_stream_sdk.h`, `engines/byteverity-fpstream/main.c`, `bdt_ot.py`, and `verifier/bdt_verify_cli.cpp` are separately **MIT-licensed** (does not extend to proprietary binaries).
+- **Governing Law & Notices:** Laws of India (New Delhi B2B arbitration seat; mandatory consumer forums preserved); legal, licensing, security, and abuse contact: **`mohit@byteverity.com`**.

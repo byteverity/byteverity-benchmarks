@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>License &mdash; ByteVerity Public Benchmarks &amp; Evaluation Releases</title>
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="container nav-inner">
+    <a class="brand" href="index.html"><span class="brand-mark">BV</span><span>ByteVerity <span style="color:var(--accent);font-weight:500;">Benchmarks</span></span></a>
+    <nav class="nav-links">
+      <a href="index.html">Portfolio (7 Tracks)</a>
+      <a href="https://byteverity.github.io/byteverity-mdm/">MDM v6.0 Docs</a>
+      <a href="index.html#downloads">Signed Downloads</a>
+      <a href="license.html" class="active">License</a>
+      <a href="https://github.com/byteverity/byteverity-benchmarks">GitHub</a>
+    </nav>
+  </div>
+</header>
+<main class="container" style="padding:48px 24px 72px;">
+  <h1>Licensing</h1>
+  <p class="lead">ByteVerity's public evaluation binaries (VectorDB v0.3, BDT-COT v5.0.1, Stream-Search v2.0, fpzstd 2.0.0) are free for personal non-commercial use (Schedule A) and up to 90-day non-production evaluation &amp; public benchmarking (Schedule C). Commercial production, OEM/hosted services, academic/institutional deployments, and DF-SKM v8.1 NDA evaluations require a signed agreement (<a href="mailto:mohit@byteverity.com">mohit@byteverity.com</a>). Harnesses, public C headers, and the read-only BDT-COT verifier are separately MIT-licensed.</p>
+
+  <h2>At a Glance — ByteVerity Licensing Tiers</h2>
+  <div class="table-wrap" style="margin:20px 0 32px;">
+    <table>
+      <thead>
+        <tr>
+          <th>Tier</th>
+          <th>Who &amp; Permitted Use</th>
+          <th>Commercial Position</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Schedule A — Personal Community</strong></td>
+          <td>Named individual; strictly personal, non-commercial projects, learning &amp; individual coursework (no employer/client/startup use, no separately sold Training Features)</td>
+          <td><strong>Free self-service</strong> (renewable 90-day periods while offered; zero telemetry)</td>
+        </tr>
+        <tr>
+          <td><strong>Schedule C — Public Benchmark &amp; Evaluation</strong></td>
+          <td>Organizations, researchers &amp; public leaderboard runners; verification, correctness auditing, controlled PoC &amp; honest benchmarking (no live production, no client work)</td>
+          <td><strong>Free self-service</strong> up to 90 days (no serial resets; live production requires an Order)</td>
+        </tr>
+        <tr>
+          <td><strong>Schedule B — Personal Plus &amp; Training</strong></td>
+          <td>Named individual; personal non-commercial advanced or separately sold Training Features</td>
+          <td>Paid personal subscription (14-day initial refund; no business rights)</td>
+        </tr>
+        <tr>
+          <td><strong>Schedule D / E — Commercial &amp; Enterprise</strong></td>
+          <td>Named business / affiliates; internal &amp; production deployments, optional SLA / DPA / security / IP indemnity riders</td>
+          <td><strong>Signed Order required</strong> &mdash; <a href="mailto:mohit@byteverity.com">mohit@byteverity.com</a></td>
+        </tr>
+        <tr>
+          <td><strong>Schedule F — OEM, Embedded &amp; Service Provider</strong></td>
+          <td>Distributing or embedding proprietary binaries, white-label services, or offering general-purpose engine access over API/hosted platform</td>
+          <td><strong>Signed technology Order required</strong> &mdash; <a href="mailto:mohit@byteverity.com">mohit@byteverity.com</a></td>
+        </tr>
+        <tr>
+          <td><strong>Schedule G — Academic &amp; Sponsored Research</strong></td>
+          <td>Universities, managed teaching labs, nonprofit/government research groups &amp; sponsored projects</td>
+          <td><strong>Written institutional grant or Order</strong> (paid, discounted, or explicit zero-fee) &mdash; <a href="mailto:mohit@byteverity.com">mohit@byteverity.com</a></td>
+        </tr>
+        <tr>
+          <td><strong>Open-Source Harnesses &amp; Verifiers</strong></td>
+          <td>Benchmark scripts, adapters, SQL files, Dockerfiles, public C headers &amp; read-only certificate verifier (<code>bdt_verify_cli.cpp</code>)</td>
+          <td><strong>MIT License</strong> (<code>LICENSE-MIT</code>) &mdash; does not extend to proprietary binaries</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>1. ByteVerity Software &amp; Evaluation Licence (v1.0)</h2>
+  <p>Applies to all stripped proprietary evaluation binaries distributed via official ByteVerity GitHub Releases. Legal, commercial, security, and abuse notices: <a href="mailto:mohit@byteverity.com">mohit@byteverity.com</a>.</p>
+<pre><code>BYTEVERITY SOFTWARE &amp; EVALUATION LICENCE (v1.0 — Public Distribution)
+Product Scope: ByteVerity Public Benchmarks &amp; Evaluation Suite (Tracks 3-7)
+
+Copyright (c) 2026 ByteVerity. All rights reserved.
+Effective Date: 8 December 2026
+Licensing, Commercial Orders, Security &amp; Legal Notices: mohit@byteverity.com
+
+PLAIN-LANGUAGE SUMMARY (Non-Contractual Overview)
+ByteVerity offers designated compiled evaluation binaries free of charge for
+(a) Personal Non-Commercial Use by individuals (Schedule A, renewable 90-day
+periods) and (b) non-production technical verification, auditing, and public or
+internal benchmarking (Schedule C, up to 90 days). Commercial production use,
+client work, hosted or managed services, redistribution/embedding (OEM),
+institutional/academic deployments, and separately licensed Training Features
+require a separate ByteVerity-approved written Order (mohit@byteverity.com). Your data
+and customer-owned outputs remain yours, workloads run 100% locally with zero
+vendor telemetry or vendor training rights, and accompanying open-source
+benchmark harnesses, public C headers, and independent verifiers remain
+separately licensed under the MIT License (LICENSE-MIT). Proprietary binaries
+are NOT open source under the Open Source Initiative (OSI) definition.
+
+================================================================================
+1. PARTIES, SCOPE &amp; CONTRACT BOUNDARY
+================================================================================
+1.1 Parties. This Software &amp; Evaluation Licence (&quot;Agreement&quot;) is between
+ByteVerity (notices &amp; licensing contact: mohit@byteverity.com) (&quot;ByteVerity&quot;) and the
+natural person or organization downloading, installing, or executing the
+Software (&quot;Customer&quot; or &quot;Evaluator&quot;).
+
+1.2 Covered Proprietary Software (&quot;Software&quot;). This Agreement governs ONLY the
+following stripped proprietary object-code binaries and shared libraries
+distributed via official ByteVerity GitHub Releases:
+  - ByteVerity VectorDB v0.3: libbv_vectordb.so, bv-vectordb-server (vectordb-v0.3)
+  - ByteVerity BDT-COT v5.0.1: bdt_solve, bdt_certify_ext (bdt-cot-v5.0.1)
+  - ByteVerity Stream-Search v2.0: libfp_stream_v3.so, rebar-fpstream,
+    fastrg_avx2, fastrg_baseline, fptgrep_avx2 (stream-search-v2.0)
+  - ByteVerity fpzstd 2.0.0: fpzstd_avx2, fpzstd_baseline (fpzstd-2.0.0)
+
+Note on Track 7 (ByteVerity DF-SKM v8.1): Proprietary GPU kernels and
+  source code are NOT distributed publicly. Only benchmark receipts and
+  audit summaries are published under tracks/df-skm-receipts/. NDA
+  evaluation access may be requested via mohit@byteverity.com.
+
+It does not grant rights to any other ByteVerity product, source code, GPU
+kernel source, formal proof source, or future release by implication.
+
+1.3 Separate MIT-Licensed Components. All benchmark harnesses, reproduction scripts, Dockerfiles, public C headers (bv_vectordb.h, fp_stream_sdk.h), KLV runner wrapper (engines/byteverity-fpstream/main.c), Python bindings (bdt_ot.py), and the standalone read-only C++20 certificate verifier (verifier/bdt_verify_cli.cpp, bin/bdt_verify, verifier/BUILD.sh) are separately licensed under the MIT License (LICENSE-MIT).
+Those open-source components are governed solely by LICENSE-MIT. Nothing in
+LICENSE-MIT extends MIT rights to the proprietary Software, and nothing in this
+Agreement restricts rights granted under LICENSE-MIT or other applicable
+third-party open-source licences.
+
+1.4 Acceptance &amp; Authority. Downloading, installing, or executing the Software
+constitutes acceptance of this Agreement. A person accepting on behalf of an
+organization represents authority to bind that organization. Merely possessing
+a binary, public URL, or key does not expand the scope of this licence.
+
+================================================================================
+2. KEY DEFINITIONS
+================================================================================
+2.1 &quot;Personal Non-Commercial Use&quot; means use by a natural person on their own
+behalf for learning, private experimentation, unpaid hobby projects, personal
+individual coursework, or voluntary unpaid open-source work outside any
+employer, client, sponsored project, or business obligation.
+
+2.2 &quot;Commercial Use&quot; means use in conducting or preparing a business or
+revenue-generating activity, developing an intended commercial product or
+service, supplying paid or commissioned work, serving a client, supporting
+professional operations, pre-revenue startup development, internal business
+cost reduction, live algorithmic trading or digital-asset mining for financial
+gain, or customer demonstrations.
+
+2.3 &quot;Organizational Use&quot; means use by, for, or on behalf of a company,
+partnership, sole proprietorship, government body, nonprofit, university,
+research institute, or other organized undertaking. Personal payment, a home
+device, a private email address, or work outside office hours does not convert
+Organizational or Commercial Use into Personal Non-Commercial Use.
+
+2.4 &quot;Production Use&quot; means use in a live business operation, customer-facing
+service, or operational decision process beyond controlled evaluation.
+
+2.5 &quot;Training Features&quot; means separately identified functionality for
+customer-directed fitting, fine-tuning, teaching, or compilation of learned
+artifacts designated as requiring a separate training entitlement. Ordinary
+query planning, automatic optimization, runtime adaptation, and computational
+retirement built into a licensed execution feature are NOT separately
+chargeable Training Features.
+
+2.6 &quot;Customer Materials&quot; means Customer&#x27;s inputs, datasets, queries, prompts,
+code, and documents. &quot;Outputs&quot; means resulting answers, reports, predictions,
+benchmark measurements, and independent artifacts produced by Customer,
+excluding embedded ByteVerity Technology and third-party rights.
+
+================================================================================
+3. PERMITTED PUBLIC SELF-SERVICE TIERS (FREE EVALUATION DISTRIBUTIONS)
+================================================================================
+Subject to strict compliance with Sections 4 through 12, ByteVerity grants a
+non-exclusive, non-transferable, revocable, royalty-free licence to install and
+execute the Software in object-code form SOLELY under one of the following two
+self-service public tiers:
+
+3.1 Schedule A — Personal Community (Personal Non-Commercial Use):
+  (a) Eligibility: Named natural persons solely for Personal Non-Commercial Use
+      on devices or private single-user cloud instances they own or control.
+      Shared company servers, multi-user public endpoints, credential sharing,
+      and business or institutional use are excluded.
+  (b) Period &amp; Renewal: Granted in renewable ninety (90)-day periods while the
+      programme is offered. ByteVerity may discontinue future Community grants
+      on at least sixty (60) days&#x27; public notice while honoring valid active
+      periods. No automatic paid conversion applies.
+  (c) Unpaid Commentary: Individuals may publish unpaid tutorials, reviews, and
+      demonstrations consistent with Personal Non-Commercial Use without
+      redistributing the proprietary binaries.
+
+3.2 Schedule C — Public Benchmark &amp; Business Evaluation (Non-Production):
+  (a) Permitted Purpose: Organizations, researchers, sole proprietors, and
+      automated public benchmark suites (such as ClickBench, TPC-H derived
+      suites, Star Schema Benchmark, VectorDBBench, ANN-Benchmarks, rebar,
+      DOTmark, and Silesia/lzbench methodologies) may download, install,
+      execute, verify, audit correctness, test security on their own isolated
+      systems, and run reproducible public or internal benchmarks and
+      controlled proofs of concept.
+  (b) Maximum Duration: Up to ninety (90) days per organization/project for
+      internal business evaluation, unless extended in writing by ByteVerity
+      (mohit@byteverity.com). Automated continuous public leaderboard verification against
+      published benchmark suites remains permitted for the published release.
+      Multiple accounts, affiliated entities, or reinstallations may not be
+      used to reset or evade the 90-day evaluation limit.
+  (c) Strict Exclusions: Live Production Use, shadow execution that controls
+      live operations, fulfilling client or customer work, resale, managed or
+      hosted service provision, redistribution, and separately licensed
+      Training Features are strictly excluded.
+
+================================================================================
+4. TIERS REQUIRING A SEPARATE SIGNED BYTEVERITY ORDER
+================================================================================
+Before commencing any use outside Section 3, Customer must obtain an accepted
+written Order or institutional grant from ByteVerity (mohit@byteverity.com):
+  - Schedule B (Personal Plus &amp; Training): Paid personal non-commercial
+    advanced or Training Features (14-day initial personal refund right; no
+    business rights).
+  - Schedule D (Commercial): Named business development, internal operations,
+    and expressly authorized Production Use.
+  - Schedule E (Enterprise): Named Affiliates, air-gapped/isolated deployments,
+    and optional negotiated support SLA, DPA, security, or IP indemnity riders.
+  - Schedule F (OEM, Embedded &amp; Service Provider): Distributing or embedding
+    proprietary binaries in a product/device/installer, sublicensing runtime
+    rights, white-label services, or exposing direct/general-purpose engine
+    access to third parties over an API or hosted platform.
+  - Schedule G (Academic, Education &amp; Sponsored Research): Managed classrooms,
+    institutional labs, staff research, and sponsored research projects (paid,
+    discounted, or expressly zero-fee by written grant).
+
+No automatic perpetual engine fallback licence arises merely from prior
+evaluation or subscription duration.
+
+================================================================================
+5. RESTRICTIONS, STATUTORY CARVE-OUT &amp; GPL/AGPL BOUNDARY
+================================================================================
+5.1 Restrictions. Unless expressly authorized in a signed Order, Customer shall
+NOT:
+  (a) Redistribute, sublicense, rent, lease, sell, or provide hosted/managed
+      third-party access to the proprietary Software;
+  (b) Remove or alter proprietary notices, checksums, or cryptographic
+      signatures, or forge/bypass any licence or entitlement validation;
+  (c) Decompile, disassemble, reverse engineer, or attempt to extract source
+      code, internal mathematical algorithms, or trade secrets from the
+      proprietary Software, EXCEPT strictly to the minimum extent expressly
+      permitted by mandatory applicable law notwithstanding a contractual
+      restriction (including Section 52(1)(aa)-(ad) of India&#x27;s Copyright Act,
+      1957, where applicable);
+  (d) Link the proprietary Software statically or dynamically with copyleft
+      (GPL/AGPL) code in a manner that purports to impose copyleft obligations
+      on the proprietary Software. Interoperation with GPL/AGPL benchmark
+      harnesses is permitted strictly across separate OS process, CLI, or
+      socket IPC boundaries.
+
+5.2 Permitted Independent Work &amp; Security Research. This Agreement imposes no
+general non-compete, claims no ownership of public mathematical ideas, and does
+not restrict lawful independent development or testing of Customer&#x27;s own
+authorized installation. Good-faith security vulnerabilities discovered on
+Customer&#x27;s own authorized systems may be reported to mohit@byteverity.com.
+
+================================================================================
+6. CUSTOMER OWNERSHIP, OUTPUTS &amp; ZERO IMPLIED ROYALTY
+================================================================================
+6.1 Retained Rights. ByteVerity and its licensors retain all rights in
+ByteVerity Technology. Customer and its licensors retain all rights in Customer
+Materials and independently usable Outputs.
+
+6.2 No Implied Royalty. Merely running the Software grants ByteVerity zero
+royalty, revenue share, or ownership interest in Customer&#x27;s code, models,
+research, trading strategies, inventions, datasets, or products.
+
+6.3 Independent Outputs vs. Proprietary Runtime. Customer may retain, copy,
+modify, and use lawfully generated independent Outputs indefinitely after
+expiry. Executing proprietary Software or any runtime-dependent artifact after
+an authorized period ends requires an appropriate valid licence.
+
+================================================================================
+7. LOCAL / OFFLINE OPERATION, ZERO TELEMETRY &amp; ZERO VENDOR TRAINING
+================================================================================
+7.1 Local Execution. The released evaluation binaries execute 100% locally in
+Customer&#x27;s environment and do not transmit Customer Materials, queries,
+datasets, or Outputs to ByteVerity.
+
+7.2 No Telemetry &amp; No Vendor Training. Product analytics and telemetry are off
+by default and absent from the evaluation binaries. ByteVerity acquires zero
+right to train any model on Customer Materials or Outputs.
+
+7.3 No Destructive Enforcement. ByteVerity has no remote wipe, key-destruction,
+or data-confiscation right; Customer retains full access to its own local data
+and independent Outputs upon expiry or termination.
+
+================================================================================
+8. HONEST BENCHMARK PUBLICATION (Section 13.4)
+================================================================================
+Customer may publish honest performance tests, audits, and comparisons of
+publicly released Software builds without ByteVerity&#x27;s prior approval
+(including critical or unfavorable results), provided that published results do
+not materially misrepresent software versions, hardware, memory/swap limits,
+cold vs. warmed timing, preprocessing/indexing/training costs, accuracy/recall,
+or workload boundaries. Benchmark permission does not authorize redistributing
+proprietary binaries outside official ByteVerity release URLs.
+
+================================================================================
+9. LAWFUL USE &amp; REGULATED APPLICATIONS
+================================================================================
+Each Party must comply with laws and trade/export controls applicable to it.
+The Software does not itself provide medical, financial, regulatory, or safety
+certification. Neither a benchmark result nor a cryptographic receipt certifies
+clinical efficacy, investment return, or regulatory compliance outside its
+documented verification scope. Abuse reports may be sent to mohit@byteverity.com.
+
+================================================================================
+10. CRYPTOGRAPHIC VERIFICATION, NO WARRANTY &amp; LIABILITY CAP
+================================================================================
+10.1 Cryptographic Integrity. Official release tarballs include SHA-256 digests
+and detached Ed25519 signatures (.sig) verifiable against ByteVerity&#x27;s release
+public key (BYTEVERITY_RELEASE_PUBKEY.pem).
+
+10.2 Free / Evaluation Grants Supplied &quot;AS IS&quot;. Free Community and Public
+Evaluation grants are provided &quot;AS IS&quot;, without warranty of any kind, express
+or implied, except for non-excludable statutory rights.
+
+10.3 Liability Cap. To the maximum extent permitted by applicable law:
+  (a) Neither Party is liable for indirect, consequential, incidental, or
+      punitive damages or lost profits; and
+  (b) Each Party&#x27;s aggregate monetary liability arising out of a free Community
+      or Public Evaluation grant is capped at INR 10,000 (Indian Rupees Ten
+      Thousand), except for fraud, wilful misconduct, or liability that
+      applicable law does not permit to be limited (including non-waivable
+      consumer protections).
+
+================================================================================
+11. TERMINATION, GOVERNING LAW &amp; DISPUTE RESOLUTION
+================================================================================
+11.1 Termination. ByteVerity may terminate an evaluation or Community grant for
+material breach (including unauthorized commercial use, redistribution, or
+licence forgery) upon notice; Customer may cease use at any time. Upon
+termination, Customer must stop executing active proprietary binaries while
+retaining Customer Materials and independent Outputs.
+
+11.2 Governing Law. Subject to mandatory applicable law, this Agreement is
+governed by the laws of India, excluding the UN Convention on Contracts for the
+International Sale of Goods (CISG).
+
+11.3 Dispute Resolution. Before starting formal proceedings, the Parties will
+attempt good-faith resolution for thirty (30) days after written notice to
+mohit@byteverity.com. For arbitrable B2B/institutional disputes, the seat of arbitration
+is New Delhi, India, the language is English, and one independent arbitrator
+shall be appointed by mutual agreement (or under the Arbitration and
+Conciliation Act, 1996). Nothing in this clause restricts a natural-person
+consumer from bringing a claim in a mandatory statutory consumer forum or
+waives non-waivable consumer rights under the law of their habitual residence.
+</code></pre>
+
+  <h2>2. MIT License (Harnesses, Adapters, Public Headers &amp; Read-Only Verifier)</h2>
+<pre><code>MIT License
+
+Copyright (c) 2026 ByteVerity
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the &quot;Software&quot;), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED &quot;AS IS&quot;, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.</code></pre>
+</main>
+<footer class="site-footer">
+  <div class="container footer-row">
+    <div>&copy; 2026 <strong>ByteVerity</strong>. All rights reserved. Contact: <a href="mailto:mohit@byteverity.com">mohit@byteverity.com</a></div>
+    <div><a href="index.html">Portfolio</a> &middot; <a href="https://byteverity.github.io/byteverity-mdm/">MDM v6.0</a> &middot; <a href="https://github.com/byteverity/byteverity-benchmarks">GitHub Repo</a></div>
+  </div>
+</footer>
+</body>
+</html>

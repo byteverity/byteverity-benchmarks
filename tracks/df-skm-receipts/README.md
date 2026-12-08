@@ -1,6 +1,6 @@
 # ByteVerity DF-SKM v8.1 — Certified GPU Kernel Summation & Multiscale Sinkhorn (Verified Receipts)
 
-> **Intellectual Property & Access Notice:** To protect proprietary kernel architecture and formal proof engineering, this public directory publishes **verified physical GPU benchmark receipts, blind-audit summaries, and formal-verification integrity hashes only**. Compiled/NDA GPU evaluation access is available on request.
+> **Intellectual Property & Access Notice:** To protect proprietary kernel architecture and formal proof engineering, this public directory publishes **verified physical GPU benchmark receipts, blind-audit summaries, and formal-verification integrity hashes only**. Compiled/NDA GPU evaluation access is available on request via `mohit@byteverity.com`.
 
 ## Physical NVIDIA A100-SXM4-80GB / 40GB Verified Results
 
