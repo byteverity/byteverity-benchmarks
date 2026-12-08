@@ -1,0 +1,262 @@
+{
+  "schema_version": "byteverity_lean4_verification_receipt_v1",
+  "release": "Project Celestial DF-SKM v8.1",
+  "verified_utc": "2026-12-07T20:41:42.883276+00:00",
+  "lean_version": "Lean (version 4.29.1, x86_64-unknown-linux-gnu, commit f72c35b3f637c8c6571d353742168ab66cc22c00, Release)",
+  "unified_calculus_summary": {
+    "total_modules": 3,
+    "total_kernel_verified_declarations": 86,
+    "all_modules_warning_as_error_rc0": true,
+    "all_modules_leanchecker_fresh_rc0": true,
+    "sorry_count": 0,
+    "custom_axioms_used": [],
+    "allowed_standard_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "modules": [
+      {
+        "module": "CelestialEpoch7",
+        "epoch": 7,
+        "declarations": 33,
+        "compile_warning_as_error_rc": 0,
+        "leanchecker_fresh_rc": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "scope": "Exact Krein-Markov / Chebyshev-Markov two-sided exponential & CM moment bounds, spectral slab geometry, dual-mode Bregman-Dipole, Samuelson cap"
+      },
+      {
+        "module": "CelestialEpoch8TensorCore",
+        "epoch": 8,
+        "declarations": 26,
+        "compile_warning_as_error_rc": 0,
+        "leanchecker_fresh_rc": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "scope": "Pythagorean cross-covariance variance sandwich, higher-order k=3,4 Hermite bounds, 2-slice FP16 Tensor-Core split error, Harmonic & Geometric minimax midpoints, Matrix Schatten-4 spectral theorem bridge, C4/C5 kernel sign certificates"
+      },
+      {
+        "module": "CelestialEpoch9Frontier",
+        "epoch": 9,
+        "declarations": 27,
+        "compile_warning_as_error_rc": 0,
+        "leanchecker_fresh_rc": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "scope": "Domain-local Set.Ioi Hermite + end-to-end Student-t closure, full Mathlib Eckart-Young truncated-SVD operator bound, Post-RoPE block-center isometry/chord/Taylor & causal partition-of-unity attention, Multiscale Sinkhorn LSE/expected-distance/warm-start soundness, PTX-FTZ subnormal guard"
+      }
+    ]
+  },
+  "active_module_epoch9_frontier": {
+    "module": "CelestialEpoch9Frontier",
+    "source_sha256": "74f025f726d4a14fee8fa46008d033c9fb60a2b47fd538f63dc6fbd116624436",
+    "olean_sha256": "90a170c8a22dd0d603b2c74cbba4bc1fa981e3082b5b39f6f54f2ba7b1448d82",
+    "independent_rebuild_olean_sha256": "90a170c8a22dd0d603b2c74cbba4bc1fa981e3082b5b39f6f54f2ba7b1448d82",
+    "olean_bit_identical": true,
+    "forbidden_tokens": {
+      "sorry": 0,
+      "admit": 0,
+      "axiom": 0,
+      "native_decide": 0,
+      "unsafe": 0,
+      "implemented_by": 0,
+      "partial": 0
+    },
+    "compile_flags": [
+      "-DwarningAsError=true"
+    ],
+    "compile_warning_as_error_rc": 0,
+    "compile_ms": 3458.9,
+    "leanchecker_rc": 0,
+    "leanchecker_ms": 1820.5,
+    "leanchecker_fresh_rc": 0,
+    "leanchecker_fresh_ms": 383348.6,
+    "independent_leanchecker_fresh_rc": 0,
+    "independent_leanchecker_fresh_ms": 278959.4,
+    "declaration_count": 27,
+    "declarations": [
+      "deriv_congr_Ioi",
+      "differentiableAt_congr_Ioi",
+      "deriv_sub_Ioi",
+      "deriv_const_mul_Ioi",
+      "exists_deriv_zero_between",
+      "exists_deriv2_zero_of_three_zeros",
+      "exists_deriv3_zero_of_four_zeros",
+      "exists_deriv4_zero_of_five_zeros",
+      "poly3_derivs",
+      "monic4_derivs",
+      "poly4_derivs",
+      "monic5_derivs",
+      "hermite3_lower_on_Ioi",
+      "hermite3_upper_on_Ioi",
+      "hermite4_unbounded_tail_cm_upper_on_Ioi",
+      "student_t_end_to_end_hermite_closure",
+      "eckart_young_truncated_svd_operator_bound",
+      "rope2d_norm_preserving",
+      "rope2d_inner_shift_invariance",
+      "rope_block_center_frame_isometry",
+      "rope_cos_sin_taylor_bounds",
+      "rope2d_chord_drift_bound",
+      "causal_local_farfield_certified_attention",
+      "sinkhorn_lse_nonexpansive",
+      "sinkhorn_expected_distance_identity",
+      "sinkhorn_warmstart_marginal_certificate",
+      "ptx_ftz_subnormal_sum_soundness"
+    ],
+    "unique_axioms_used": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "disallowed_axioms": [],
+    "axioms_by_decl": {
+      "CelestialEpoch9.deriv_congr_Ioi": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "CelestialEpoch9.differentiableAt_congr_Ioi": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "CelestialEpoch9.deriv_sub_Ioi": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "CelestialEpoch9.deriv_const_mul_Ioi": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "CelestialEpoch9.exists_deriv_zero_between": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "CelestialEpoch9.exists_deriv2_zero_of_three_zeros": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "CelestialEpoch9.exists_deriv3_zero_of_four_zeros": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "CelestialEpoch9.exists_deriv4_zero_of_five_zeros": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "CelestialEpoch9.poly3_derivs": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "CelestialEpoch9.monic4_derivs": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "CelestialEpoch9.poly4_derivs": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "CelestialEpoch9.monic5_derivs": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "CelestialEpoch9.hermite3_lower_on_Ioi": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "CelestialEpoch9.hermite3_upper_on_Ioi": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "CelestialEpoch9.hermite4_unbounded_tail_cm_upper_on_Ioi": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "CelestialEpoch9.student_t_end_to_end_hermite_closure": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "CelestialEpoch9.eckart_young_truncated_svd_operator_bound": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "CelestialEpoch9.rope2d_norm_preserving": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "CelestialEpoch9.rope2d_inner_shift_invariance": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "CelestialEpoch9.rope_block_center_frame_isometry": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "CelestialEpoch9.rope_cos_sin_taylor_bounds": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "CelestialEpoch9.rope2d_chord_drift_bound": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "CelestialEpoch9.causal_local_farfield_certified_attention": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "CelestialEpoch9.sinkhorn_lse_nonexpansive": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "CelestialEpoch9.sinkhorn_expected_distance_identity": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "CelestialEpoch9.sinkhorn_warmstart_marginal_certificate": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "CelestialEpoch9.ptx_ftz_subnormal_sum_soundness": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "independent_auditor_note": "Independent Lean 4.29.1 replay confirmed 0 forbidden tokens, RC=0 compile with -DwarningAsError=true, bit-identical .olean, RC=0 leanchecker --fresh, and transitive axioms strictly within {propext, Classical.choice, Quot.sound} across all 47 environment constants (27 user theorems + 16 Lean 4.29.1 compiler-generated ._simp_1_* helpers + 4 defs)."
+  },
+  "status": "PASS"
+}

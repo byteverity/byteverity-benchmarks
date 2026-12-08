@@ -1,0 +1,58 @@
+float:
+  angular:
+  - base_args: ['@metric']
+    constructor: ByteVerityVectorDBANN
+    disabled: false
+    docker_tag: ann-benchmarks-byteverity-vectordb
+    module: ann_benchmarks.algorithms.byteverity_vectordb
+    name: byteverity-vectordb-v0.3
+    run_groups:
+      graph_rabitq4:
+        args: [["graph_rabitq4"], [0], [false]]
+        query_args: [[32, 64, 128, 256], [0, 32, 64, 128, 256]]
+      exact:
+        args: [["exact"], [1024], [true]]
+        query_args: [[0], [0]]
+      rabitq4:
+        args: [["rabitq4"], [1024], [false]]
+        query_args: [[32, 64, 128, 256], [100, 150, 200, 256]]
+      rabitq1:
+        args: [["rabitq1"], [1024], [false]]
+        query_args: [[64, 128, 256], [256, 512, 768]]
+  euclidean:
+  - base_args: ['@metric']
+    constructor: ByteVerityVectorDBANN
+    disabled: false
+    docker_tag: ann-benchmarks-byteverity-vectordb
+    module: ann_benchmarks.algorithms.byteverity_vectordb
+    name: byteverity-vectordb-v0.3
+    run_groups:
+      graph_rabitq4:
+        args: [["graph_rabitq4"], [0], [false]]
+        query_args: [[32, 64, 128, 256], [0, 32, 64, 128, 256]]
+      exact:
+        args: [["exact"], [1024], [false]]
+        query_args: [[0], [0]]
+      rabitq4:
+        args: [["rabitq4"], [1024], [false]]
+        query_args: [[32, 64, 128, 256], [100, 150, 200, 256]]
+      rabitq1:
+        args: [["rabitq1"], [1024], [false]]
+        query_args: [[64, 128, 256], [256, 512, 768]]
+  dot:
+  - base_args: ['@metric']
+    constructor: ByteVerityVectorDBANN
+    disabled: false
+    docker_tag: ann-benchmarks-byteverity-vectordb
+    module: ann_benchmarks.algorithms.byteverity_vectordb
+    name: byteverity-vectordb-v0.3
+    run_groups:
+      graph_rabitq4:
+        args: [["graph_rabitq4"], [0], [false]]
+        query_args: [[32, 64, 128, 256], [0, 32, 64, 128]]
+      exact:
+        args: [["exact"], [1024], [false]]
+        query_args: [[0], [0]]
+      rabitq4:
+        args: [["rabitq4"], [1024], [false]]
+        query_args: [[32, 64, 128], [100, 150, 200]]

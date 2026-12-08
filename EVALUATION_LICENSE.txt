@@ -1,0 +1,45 @@
+BYTEVERITY EVALUATION & BENCHMARK BINARY LICENSE AGREEMENT (BDT-COT v5.0.1)
+
+Copyright (c) 2026 ByteVerity. All rights reserved.
+
+1. GRANT OF LIMITED EVALUATION LICENSE
+ByteVerity grants you ("Evaluator") a non-exclusive, non-transferable,
+revocable, royalty-free license to install, execute, and benchmark the
+accompanying stripped proprietary solver binary artifacts ("Evaluation Binaries":
+bin/bdt_solve and bin/bdt_certify_ext) SOLELY for:
+  (a) Independent technical verification, correctness auditing, and
+      reproducible public or internal performance benchmarking; and
+  (b) Evaluating ByteVerity BDT-COT v5.0.1 certified exact balanced and
+      unbalanced (UOT_TV) optimal transport technology on standard public
+      datasets or Evaluator's own datasets.
+
+2. RESTRICTIONS
+Evaluator shall NOT:
+  (a) Decompile, disassemble, reverse engineer, or attempt to derive
+      source code, internal mathematical algorithms, or trade secrets
+      from the Evaluation Binaries (except to the minimum extent
+      expressly required by applicable law);
+  (b) Redistribute, sublicense, rent, lease, or incorporate the
+      Evaluation Binaries into a commercial product or hosted service
+      without a separate written commercial license from ByteVerity;
+  (c) Link the Evaluation Binaries statically or dynamically with
+      copyleft (GPL/AGPL) code in a manner that purports to impose
+      copyleft obligations on the Evaluation Binaries. Interoperation
+      with GPL/AGPL benchmark harnesses is strictly permitted ONLY
+      across separate OS process / CLI / IPC boundaries.
+
+3. ZERO-TRUST OPEN-SOURCE VERIFIER & HARNESSES (MIT LICENSE)
+To enable independent zero-trust verification without trusting ByteVerity's
+solver binaries, the standalone C++20 certificate verifier source
+(verifier/bdt_verify_cli.cpp), its compiled reference binary (bin/bdt_verify),
+its build script (verifier/BUILD.sh), the Python drop-in interface
+(python/bdt_ot.py), formal proof receipt metadata, and all accompanying
+benchmark harnesses and Dockerfiles are separately licensed under the MIT
+License (see LICENSE-MIT) and may be freely audited, compiled from source,
+modified, and redistributed.
+
+4. CRYPTOGRAPHIC VERIFICATION & NO WARRANTY
+Every release artifact is accompanied by a SHA-256 checksum (SHA256SUMS.txt)
+and an Ed25519 detached signature (.sig) verifiable against
+BYTEVERITY_RELEASE_PUBKEY.pem. THE EVALUATION BINARIES ARE PROVIDED "AS IS",
+WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED.

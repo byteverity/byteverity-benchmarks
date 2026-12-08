@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ByteVerity — Verified Multi-Domain Public Benchmarks &amp; Signed Evaluation Releases</title>
+  <meta name="description" content="Independent blind-audited, Ed25519-signed Linux x86-64-v3 (ZMM=0) and ARM64 evaluation binaries and reproducible benchmark harnesses across SQL OLAP, Vector Search, Certified Exact &amp; Unbalanced Optimal Transport, Dynamic Streaming, Parallel Compression, and Certified GPU Kernels.">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="container nav">
+    <a class="brand" href="index.html">
+      <span class="brand-mark">BV</span>
+      <span>ByteVerity <span style="color:var(--accent);font-weight:500;">Benchmarks</span></span>
+    </a>
+    <nav class="nav-links">
+      <a href="index.html" class="active">Portfolio (7 Tracks)</a>
+      <a href="https://byteverity.github.io/byteverity-mdm/">MDM v6.0 Docs</a>
+      <a href="#downloads">Signed Downloads</a>
+      <a href="#verify">Ed25519 Verification</a>
+      <a href="https://github.com/byteverity/byteverity-benchmarks">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<main class="container">
+  <section class="hero">
+    <div class="eyebrow">Independent Zero-Trust Blind-Audited &middot; x86-64-v3 (ZMM=0) &amp; ARM64 &middot; Bare Ubuntu 24.04 Verified</div>
+    <h1>ByteVerity Public Benchmark Portfolio</h1>
+    <p class="lead">
+      Seven independently blind-audited systems spanning analytical SQL, out-of-core &amp; in-RAM vector search,
+      certified exact &amp; unbalanced optimal transport, dynamic streaming multi-pattern matching,
+      RFC 8878 parallel compression, and certified 4&nbsp;TB GPU kernel summation &amp; Sinkhorn.
+      Every binary release is stripped, portable (<code>ZMM=0</code>, <code>GLIBC &lt;= 2.38</code>, zero missing libs on bare <code>ubuntu:24.04</code>),
+      and Ed25519-signed with honest negative controls and limitations preserved verbatim.
+    </p>
+    <div class="cta-row">
+      <a class="btn primary" href="#tracks">Explore All 7 Tracks</a>
+      <a class="btn" href="https://byteverity.github.io/byteverity-mdm/">MDM v6.0 SQL Website</a>
+      <a class="btn" href="#downloads">Signed Binary Releases</a>
+    </div>
+  </section>
+
+  <section id="tracks" class="section">
+    <h2>7 Blind-Audited Benchmark Tracks</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Track</th>
+            <th>Engine &amp; Release</th>
+            <th>Target Benchmarks</th>
+            <th>Verified Headline Results</th>
+            <th>Honest Boundaries Disclosed</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>1 &amp; 2</strong></td>
+            <td><a href="https://byteverity.github.io/byteverity-mdm/"><strong>ByteVerity MDM v6.0</strong></a><br><code>x86_64</code> + <code>arm64</code></td>
+            <td>ClickBench (43 + Blind <code>1B</code>), TPC-H Derived <code>SF100</code>, SSB <code>13Q</code>, <code>db-benchmarks</code> (IPC)</td>
+            <td><strong>Blind <code>1B</code> <code>CHALLENGER PASS</code></strong> (<code>6,590.5 s</code> &lt; ClickHouse <code>7,031.3 s</code>, <code>300/300 ok</code>, <code>0</code> wrong, <code>0</code> restarts, <code>5.13&times;</code> widening); beats CH &amp; DuckDB on all 4 AWS SKUs; <strong><code>88/88</code> <code>SF100</code> EXACT</strong> (<code>C&times;R = 0.521</code>, <code>8.77&times;</code> vs DuckDB ARM64 <code>8G</code>); SSB <code>13/13</code> <code>0.067 s</code> (<code>1.15&times;</code> vs DuckDB).</td>
+            <td><code>5.13&times;</code> widening passes Challenger (<code>&lt;= 10&times;</code>), above Production (<code>&lt;= 2&times;</code>); unaudited TPC-H derived; DuckDB leads in-RAM <code>SF10 12T</code> &amp; SSB Flight-1.</td>
+          </tr>
+          <tr>
+            <td><strong>3</strong></td>
+            <td><strong>ByteVerity VectorDB v0.3</strong><br><a href="https://github.com/byteverity/byteverity-benchmarks/releases/download/vectordb-v0.3/byteverity-vectordb-v0.3-linux-x86_64.tar.gz"><code>x86_64</code> release</a></td>
+            <td>VectorDBBench, ANN-Benchmarks, VIBE</td>
+            <td><strong>AGNews-1024 (<code>461 MiB</code>, <code>7&times;&ndash;9.4&times;</code> less RAM than HNSW):</strong> <code>3.95&times;&ndash;4.48&times;</code> faster QPS, <code>5.12&times;</code> faster build, <strong><code>97.3&times;</code> faster cold OOC @ <code>512 MiB</code> zero-swap</strong> while all in-RAM HNSWs OOM-kill; <strong>SIFT-1M (<code>202 MiB</code>):</strong> <code>255.8K&ndash;280.6K QPS</code> (<code>4.2&times;</code> vs FAISS HNSW); <strong>1% filtered <code>R@10 = 1.0000</code></strong>; live upstream VectorDBBench <code>PASS</code> (<code>137.9K QPS</code>).</td>
+            <td>Isotropic uniform random spheres degrade approximate recall honestly (exact mode holds <code>1.0000</code>); VIBE expects open-source builds (self-hosted adapter).</td>
+          </tr>
+          <tr>
+            <td><strong>4</strong></td>
+            <td><strong>ByteVerity BDT-COT v5.0.1</strong><br><a href="https://github.com/byteverity/byteverity-benchmarks/releases/download/bdt-cot-v5.0.1/byteverity-bdt-cot-v5.0.1-linux-x86_64.tar.gz"><code>x86_64</code> release</a></td>
+            <td>DOTmark, POT, OT-Bench, Exact Unbalanced OT (<code>UOT_TV</code> vs HiGHS)</td>
+            <td><strong>1-Trillion-pair (<code>1M&times;1M</code>)</strong> certified exact OT receipt (<code>2.36 GiB</code> RSS, <code>402 ms</code> verify, <code>gap == 0</code>); <strong>Dragon 3D <code>100K</code>:</strong> <code>11.23 s</code> (<code>1T</code>, <code>3.18&times;</code> vs <code>deblais</code>) / <code>5.91 s</code> (<code>8T</code>, <code>3.86&times;</code>); <strong>3D <code>W1</code> <code>16K</code>:</strong> <code>8.69&times;</code> vs <code>deblais</code>; <strong><code>UOT_TV</code>:</strong> <code>0</code> int / <code>&lt;= 1.3e-15</code> FP64 err vs HiGHS LP (<code>56&times;&ndash;62&times;</code> faster); open MIT zero-include verifier rejects <code>11/11</code> forgeries.</td>
+            <td>Uncertified <code>deblais</code> leads pure solver on dense 2D <code>W2_SQ</code> (<code>3.00 s</code> vs <code>5.44 s</code>; certified hybrid closes to <code>3.86 s</code> <code>1T</code> / <code>1.45 s</code> <code>8T</code>); dense POT leads at <code>d &gt;= 32</code> &amp; isotropic high-D.</td>
+          </tr>
+          <tr>
+            <td><strong>5</strong></td>
+            <td><strong>ByteVerity Stream-Search v2.0</strong><br><a href="https://github.com/byteverity/byteverity-benchmarks/releases/download/stream-search-v2.0/byteverity-stream-search-v2.0-linux-x86_64.tar.gz"><code>x86_64</code> release</a></td>
+            <td><code>rebar</code> KLV, Vectorscan Dynamic Streaming, <code>ripgrep</code> / <code>tgrep</code> Indexed Search</td>
+            <td><strong>10K-rule live dynamic reload:</strong> <code>189&times;</code> faster lifecycle (<code>0.30 &mu;s</code> pause) vs Vectorscan <code>5.4.11</code>, <code>15.0 GB/s</code> 4T multi-literal, <code>5/5</code> prime chunk seams exact, <code>5/5</code> unsupported regexes fail-closed; <strong>Indexed repo search:</strong> <code>5.8&times;&ndash;9.6&times;</code> vs <code>rg</code>, <code>2.4&times;&ndash;4.0&times;</code> vs Microsoft <code>tgrep</code>, <code>5.6&times;</code> smaller index.</td>
+            <td>Vectorscan &amp; <code>rg</code> lead static unanchored/triggerless regexes (<code>1.5&times;&ndash;18.6&times;</code>); unindexed single-file email regex trails <code>rg</code>; upstream <code>rebar</code> CI expects source builds.</td>
+          </tr>
+          <tr>
+            <td><strong>6</strong></td>
+            <td><strong>ByteVerity fpzstd 2.0.0</strong><br><a href="https://github.com/byteverity/byteverity-benchmarks/releases/download/fpzstd-2.0.0/byteverity-fpzstd-2.0.0-linux-x86_64.tar.gz"><code>x86_64</code> release</a></td>
+            <td>Silesia Corpus, <code>lzbench</code>-methodology, RFC 8878 <code>zstd</code> Interop</td>
+            <td><strong>Silesia <code>T12</code> (L1&ndash;L9):</strong> <code>1.22&times;&ndash;1.52&times;</code> faster compress &amp; <code>3.22&times;&ndash;3.60&times;</code> faster decompress vs version-matched <code>zstd 1.6.0</code> at <code>41%&ndash;74%</code> lower RAM; <code>11 GB/s</code> NDJSON; incremental delta cuts CPU <code>2.6&times;&ndash;6.5&times;</code>; <code>16/16</code> RFC 8878 interop &amp; <code>8/8</code> corruption fail-closed <code>rc=2</code>.</td>
+            <td>Version-matched <code>zstd 1.6.0</code> leads <code>T1</code> (<code>+2%&ndash;18%</code>); <code>T12</code> auto-splitting adds <code>+6%&ndash;15%</code> size on <code>1&ndash;21 MB</code> repetitive files (<code>&lt;= 0.5%</code> at <code>T1</code>); <code>lzbench</code> requires OSS vendoring.</td>
+          </tr>
+          <tr>
+            <td><strong>7</strong></td>
+            <td><strong>ByteVerity DF-SKM v8.1</strong><br><a href="https://github.com/byteverity/byteverity-benchmarks/tree/main/tracks/df-skm-receipts">Receipts &amp; Audit Only</a></td>
+            <td>4 TB GPU Kernel Summation, Multiscale Sinkhorn, Certified Attention</td>
+            <td><strong>Physical <code>A100-SXM4-80GB</code> <code>N = 1,048,576</code> (<code>4 TB</code> matrix):</strong> <code>67.49 ms</code> warm / <code>805.97 ms</code> cold in <code>5.084 GB</code> HBM (<code>75.34&times;</code> warm vs <code>FlashKernel TF32</code>, <code>523.38&times;</code> vs IEEE; <code>cuBLAS</code> OOMs at <code>N &gt;= 262K</code>); <strong><code>1M</code> Sinkhorn:</strong> <code>52.50 s</code> in <code>8.69 GB</code> HBM (<code>6.08&times;</code> vs 30-iter / <code>~40.6&times;</code> vs 200-iter <code>FlashSinkhorn TF32</code>); <strong><code>218/218</code> blind GPU audit PASS</strong>.</td>
+            <td>Measured on <code>A100</code> only; deep <code>Qwen2.5-1.5B</code> layers <code>L07&ndash;L27</code> honestly fall back to exact SDPA; proprietary GPU kernels not published (receipts &amp; audit summaries published; NDA eval on request).</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="downloads" class="section">
+    <h2>Signed Black-Box Evaluation Releases (Ed25519 + SHA-256)</h2>
+    <p>Every downloadable binary release below is stripped, portable (<code>x86-64-v3</code>, <code>ZMM=0</code>, <code>GLIBC &lt;= 2.38</code>, zero missing libraries on bare <code>ubuntu:24.04</code>), and cryptographically signed with ByteVerity's canonical Ed25519 key (<code>SHA-256: c274ef1051cdc5d0...</code>).</p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Release</th><th>Platform</th><th>Size</th><th>SHA-256</th><th>Artifacts</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>MDM v6.0 (M4.2)</strong></td>
+            <td>Linux <code>x86_64</code></td>
+            <td><code>3,580,513 B</code></td>
+            <td><code>919c94e92320c114...</code></td>
+            <td><a href="https://github.com/byteverity/byteverity-mdm/releases/download/v6.0-m4.2/byteverity-mdm-v6.0-linux-x86_64.tar.gz">tar.gz</a> &middot; <a href="https://github.com/byteverity/byteverity-mdm/releases/download/v6.0-m4.2/byteverity-mdm-v6.0-linux-x86_64.tar.gz.sha256">sha256</a> &middot; <a href="https://github.com/byteverity/byteverity-mdm/releases/download/v6.0-m4.2/byteverity-mdm-v6.0-linux-x86_64.tar.gz.sig">sig</a></td>
+          </tr>
+          <tr>
+            <td><strong>MDM v6.0 (M4.2)</strong></td>
+            <td>Linux <code>arm64</code></td>
+            <td><code>2,937,934 B</code></td>
+            <td><code>39f1482937e3c3b9...</code></td>
+            <td><a href="https://github.com/byteverity/byteverity-mdm/releases/download/v6.0-m4.2/byteverity-mdm-v6.0-linux-arm64.tar.gz">tar.gz</a> &middot; <a href="https://github.com/byteverity/byteverity-mdm/releases/download/v6.0-m4.2/byteverity-mdm-v6.0-linux-arm64.tar.gz.sha256">sha256</a> &middot; <a href="https://github.com/byteverity/byteverity-mdm/releases/download/v6.0-m4.2/byteverity-mdm-v6.0-linux-arm64.tar.gz.sig">sig</a></td>
+          </tr>
+          <tr>
+            <td><strong>VectorDB v0.3</strong></td>
+            <td>Linux <code>x86_64</code></td>
+            <td><code>160,964 B</code></td>
+            <td><code>76a827fe33e3ce6e...</code></td>
+            <td><a href="https://github.com/byteverity/byteverity-benchmarks/releases/download/vectordb-v0.3/byteverity-vectordb-v0.3-linux-x86_64.tar.gz">tar.gz</a> &middot; <a href="https://github.com/byteverity/byteverity-benchmarks/releases/download/vectordb-v0.3/byteverity-vectordb-v0.3-linux-x86_64.tar.gz.sha256">sha256</a> &middot; <a href="https://github.com/byteverity/byteverity-benchmarks/releases/download/vectordb-v0.3/byteverity-vectordb-v0.3-linux-x86_64.tar.gz.sig">sig</a></td>
+          </tr>
+          <tr>
+            <td><strong>BDT-COT v5.0.1</strong></td>
+            <td>Linux <code>x86_64</code></td>
+            <td><code>670,383 B</code></td>
+            <td><code>198e32bd467ca16f...</code></td>
+            <td><a href="https://github.com/byteverity/byteverity-benchmarks/releases/download/bdt-cot-v5.0.1/byteverity-bdt-cot-v5.0.1-linux-x86_64.tar.gz">tar.gz</a> &middot; <a href="https://github.com/byteverity/byteverity-benchmarks/releases/download/bdt-cot-v5.0.1/byteverity-bdt-cot-v5.0.1-linux-x86_64.tar.gz.sha256">sha256</a> &middot; <a href="https://github.com/byteverity/byteverity-benchmarks/releases/download/bdt-cot-v5.0.1/byteverity-bdt-cot-v5.0.1-linux-x86_64.tar.gz.sig">sig</a></td>
+          </tr>
+          <tr>
+            <td><strong>Stream-Search v2.0</strong></td>
+            <td>Linux <code>x86_64</code></td>
+            <td><code>956,462 B</code></td>
+            <td><code>0a124c52194151af...</code></td>
+            <td><a href="https://github.com/byteverity/byteverity-benchmarks/releases/download/stream-search-v2.0/byteverity-stream-search-v2.0-linux-x86_64.tar.gz">tar.gz</a> &middot; <a href="https://github.com/byteverity/byteverity-benchmarks/releases/download/stream-search-v2.0/byteverity-stream-search-v2.0-linux-x86_64.tar.gz.sha256">sha256</a> &middot; <a href="https://github.com/byteverity/byteverity-benchmarks/releases/download/stream-search-v2.0/byteverity-stream-search-v2.0-linux-x86_64.tar.gz.sig">sig</a></td>
+          </tr>
+          <tr>
+            <td><strong>fpzstd 2.0.0</strong></td>
+            <td>Linux <code>x86_64</code></td>
+            <td><code>955,639 B</code></td>
+            <td><code>f547f880bcfedaed...</code></td>
+            <td><a href="https://github.com/byteverity/byteverity-benchmarks/releases/download/fpzstd-2.0.0/byteverity-fpzstd-2.0.0-linux-x86_64.tar.gz">tar.gz</a> &middot; <a href="https://github.com/byteverity/byteverity-benchmarks/releases/download/fpzstd-2.0.0/byteverity-fpzstd-2.0.0-linux-x86_64.tar.gz.sha256">sha256</a> &middot; <a href="https://github.com/byteverity/byteverity-benchmarks/releases/download/fpzstd-2.0.0/byteverity-fpzstd-2.0.0-linux-x86_64.tar.gz.sig">sig</a></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="verify" class="section">
+    <h2>Cryptographic Verification (Any Release Tarball)</h2>
+    <pre><code>curl -fsSLO "https://github.com/byteverity/byteverity-benchmarks/releases/download/vectordb-v0.3/BYTEVERITY_RELEASE_PUBKEY.pem"
+sha256sum -c &lt;tarball&gt;.sha256
+openssl pkeyutl -verify -pubin -inkey BYTEVERITY_RELEASE_PUBKEY.pem \
+  -rawin -in &lt;tarball&gt; -sigfile &lt;tarball&gt;.sig</code></pre>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <div>&copy; 2026 ByteVerity. Compiled binaries under Evaluation License; harnesses &amp; adapters MIT-licensed.</div>
+    <div><a href="https://byteverity.github.io/byteverity-mdm/">MDM v6.0</a> &middot; <a href="https://github.com/byteverity/byteverity-benchmarks">GitHub Repo</a></div>
+  </div>
+</footer>
+</body>
+</html>

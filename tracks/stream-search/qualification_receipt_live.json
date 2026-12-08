@@ -1,0 +1,195 @@
+{
+  "schema_version": "byteverity_rebar_klv_qualification_v2_portable_x86_64_v3",
+  "generated_utc": "2026-12-07T20:12:31.551390+00:00",
+  "status": "PORTABLE_X86_64_V3_QUALIFIED_ZMM_ZERO_WITH_HONEST_NEGATIVE_CONTROLS",
+  "isa_portability": "ZMM_COUNT = 0 across libfp_stream_v3.so, rebar-fpstream, fastrg_avx2, and fptgrep_avx2 (portable x86-64-v3 AVX2/BMI2).",
+  "corpus_mb": 16.0,
+  "honest_caveats": [
+    "ISA portability RESOLVED: libfp_stream_v3.so, rebar-fpstream, fastrg_avx2, and fptgrep_avx2 all verify ZMM_COUNT = 0 (portable x86-64-v3).",
+    "Upstream BurntSushi/rebar CI builds engines from source (`rebar build`); closed-source signed evaluation binaries require either a maintainer policy exception or self-hosted rebar usage.",
+    "Static anchorless character-class regexes (W4) and unindexed single-file static email regex (`FastRG`/`fptgrep` `--no-index`, W3B) are explicit HONEST NEGATIVE CONTROLS where Vectorscan / ripgrep win."
+  ],
+  "benchmarks": {
+    "1_dynamic_1000_literals_50_live_updates": {
+      "fp_stream_v3_klv": {
+        "ok": true,
+        "rc": 0,
+        "n_samples": 5,
+        "median_ms": 6.5097,
+        "min_ms": 6.4521,
+        "count": 652
+      },
+      "fp_stream_v3_gbps": 2.4,
+      "vectorscan_avx2_klv": null,
+      "python_re_1000_rules_50_recompiles_ms": 409.84,
+      "speedup_vs_vectorscan_avx2": null,
+      "speedup_vs_python_re": 63.0,
+      "verdict": "STRONG_WIN_DYNAMIC_LIVE_UPDATES"
+    },
+    "2_static_1000_literals_klv": {
+      "reference_exact_matches": 652,
+      "fp_stream_v3_1t_klv": {
+        "ok": true,
+        "rc": 0,
+        "n_samples": 7,
+        "median_ms": 5.7747,
+        "min_ms": 5.7272,
+        "count": 652
+      },
+      "fp_stream_v3_1t_gbps": 2.706,
+      "fp_stream_v3_4t_klv": {
+        "ok": true,
+        "rc": 0,
+        "n_samples": 7,
+        "median_ms": 5.7801,
+        "min_ms": 4.856,
+        "count": 652
+      },
+      "fp_stream_v3_4t_gbps": 2.703,
+      "vectorscan_avx2_1t_klv": null,
+      "vectorscan_avx2_4t_klv": null,
+      "rg_fixed_1000_lines_ms": 7.2366,
+      "rg_matched_lines": 652,
+      "exact_parity": true,
+      "verdict": "STRONG_COMPETITIVE_PORTABLE_MULTI_LITERAL_STREAM"
+    },
+    "3a_single_literal_klv": {
+      "reference_exact_count": 466,
+      "fp_stream_v3_klv": {
+        "ok": true,
+        "rc": 0,
+        "n_samples": 7,
+        "median_ms": 2.48,
+        "min_ms": 2.076,
+        "count": 466
+      },
+      "fastrg_avx2_klv_cli": {
+        "ok": true,
+        "rc": 0,
+        "n_samples": 7,
+        "median_ms": 1.2822,
+        "min_ms": 1.1774,
+        "count": 466
+      },
+      "fptgrep_avx2_klv_cli": {
+        "ok": true,
+        "rc": 0,
+        "n_samples": 7,
+        "median_ms": 1.4935,
+        "min_ms": 1.3272,
+        "count": 466
+      },
+      "rg_fixed_cli": {
+        "median_ms": 1.9838,
+        "count": 466
+      }
+    },
+    "3b_static_email_regex_anchored_at": {
+      "pattern": "[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}",
+      "reference_line_count": 466,
+      "fp_stream_v3_klv": {
+        "ok": true,
+        "rc": 0,
+        "n_samples": 5,
+        "median_ms": 0.2193,
+        "min_ms": 0.2146,
+        "count": 932
+      },
+      "fastrg_avx2_klv_cli": {
+        "ok": true,
+        "rc": 0,
+        "n_samples": 5,
+        "median_ms": 15.6713,
+        "min_ms": 10.6273,
+        "count": 466
+      },
+      "fptgrep_avx2_klv_cli": {
+        "ok": true,
+        "rc": 0,
+        "n_samples": 5,
+        "median_ms": 14.4059,
+        "min_ms": 13.5486,
+        "count": 466
+      },
+      "rg_cli": {
+        "median_ms": 2.296,
+        "count": 466
+      },
+      "python_re_ms": 217.55,
+      "python_regex_ms": 1770.83,
+      "verdict": "HONEST_NEGATIVE_CONTROL_UNINDEXED_FASTRG_FPTGREP_VS_RG"
+    },
+    "4_honest_negative_static_anchorless_charclass_regex": {
+      "single_pattern": "[A-Z]{4,6} [a-z]{3}=[a-z]{4,10}",
+      "multi_patterns": [
+        "[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}",
+        "[A-Z]{4,6} [a-z]{3}=[a-z]{4,10}",
+        "[a-z]{4,8}=[0-9]{3,8}",
+        "[A-Z]{2,5}_[A-Z]{3,6}_[0-9]{4}"
+      ],
+      "fp_stream_v3_1rule_klv": {
+        "ok": true,
+        "rc": 0,
+        "n_samples": 5,
+        "median_ms": 12.1924,
+        "min_ms": 11.7709,
+        "count": 744564
+      },
+      "vectorscan_avx2_1rule_klv": null,
+      "fp_stream_v3_4rule_klv": {
+        "ok": true,
+        "rc": 0,
+        "n_samples": 5,
+        "median_ms": 54.3928,
+        "min_ms": 50.7698,
+        "count": 1302778
+      },
+      "vectorscan_avx2_4rule_klv": null,
+      "fastrg_1rule_klv_cli": {
+        "ok": true,
+        "rc": 0,
+        "n_samples": 5,
+        "median_ms": 9.0772,
+        "min_ms": 6.3037,
+        "count": 185978
+      },
+      "rg_1rule_cli": {
+        "median_ms": 22.0821,
+        "count": 185978
+      },
+      "verdict": "HONEST_NEGATIVE_CONTROL_ANCHORLESS_CHARCLASS_REGEX"
+    },
+    "5_fail_closed_unsupported_constructs": [
+      {
+        "construct": "backreference",
+        "pattern": "(abc)\\1",
+        "rejected_cleanly": true,
+        "stderr": "unsupported_or_error: fp_engine_add_rule rc=-2"
+      },
+      {
+        "construct": "positive_lookahead",
+        "pattern": "foo(?=bar)",
+        "rejected_cleanly": true,
+        "stderr": "unsupported_or_error: fp_engine_add_rule rc=-2"
+      },
+      {
+        "construct": "negative_lookahead",
+        "pattern": "foo(?!bar)",
+        "rejected_cleanly": true,
+        "stderr": "unsupported_or_error: fp_engine_add_rule rc=-2"
+      },
+      {
+        "construct": "word_boundary",
+        "pattern": "\\bsecret\\b",
+        "rejected_cleanly": true,
+        "stderr": "unsupported_or_error: fp_engine_add_rule rc=-2"
+      },
+      {
+        "construct": "empty_match",
+        "pattern": "a*",
+        "rejected_cleanly": true,
+        "stderr": "unsupported_or_error: fp_engine_add_rule rc=-2"
+      }
+    ]
+  }
+}
